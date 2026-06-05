@@ -1,0 +1,446 @@
+{
+  "info": {
+    "name": "Reservaciones API",
+    "_postman_id": "reservaciones-api-collection",
+    "description": "Colección de endpoints para la API de Reservaciones de Salas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:7000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Room",
+      "item": [
+        {
+          "name": "Obtener todas las salas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room"]
+            }
+          }
+        },
+        {
+          "name": "Obtener salas activas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room?isActive=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room"],
+              "query": [
+                { "key": "isActive", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar sala por nombre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room?search=sala",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room"],
+              "query": [
+                { "key": "search", "value": "sala" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener sala por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room", "1"]
+            }
+          }
+        },
+        {
+          "name": "Obtener sala por ID - No existe (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room/9999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room", "9999"]
+            }
+          }
+        },
+        {
+          "name": "Crear sala",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sala de Conferencias A\",\n  \"capacity\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/room",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room"]
+            }
+          }
+        },
+        {
+          "name": "Crear sala - Validación fallida (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"A\",\n  \"capacity\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/room",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar sala",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sala de Conferencias A Actualizada\",\n  \"capacity\": 20,\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/room/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room", "1"]
+            }
+          }
+        },
+        {
+          "name": "Cancelar sala (desactivar)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room/1/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room", "1", "cancel"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar sala",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar sala - Con reservaciones futuras (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "room", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservation",
+      "item": [
+        {
+          "name": "Obtener todas las reservaciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"]
+            }
+          }
+        },
+        {
+          "name": "Filtrar por roomId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation?roomId=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"],
+              "query": [
+                { "key": "roomId", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar por status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation?status=Pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"],
+              "query": [
+                { "key": "status", "value": "Pending" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar por reservedBy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation?reservedBy=Juan",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"],
+              "query": [
+                { "key": "reservedBy", "value": "Juan" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar por rango de fechas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation?startDate=2026-06-01&endDate=2026-06-30",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"],
+              "query": [
+                { "key": "startDate", "value": "2026-06-01" },
+                { "key": "endDate", "value": "2026-06-30" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Paginación",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation?page=1&pageSize=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "5" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtros combinados con paginación",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation?roomId=1&status=Confirmed&page=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"],
+              "query": [
+                { "key": "roomId", "value": "1" },
+                { "key": "status", "value": "Confirmed" },
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener reservación por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation", "1"]
+            }
+          }
+        },
+        {
+          "name": "Obtener reservación por ID - No existe (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation/9999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation", "9999"]
+            }
+          }
+        },
+        {
+          "name": "Crear reservación",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idRoom\": 1,\n  \"reservedBy\": \"Juan Pérez\",\n  \"purpose\": \"Reunión de equipo\",\n  \"startTime\": \"2026-07-01T09:00:00Z\",\n  \"endTime\": \"2026-07-01T10:00:00Z\",\n  \"status\": \"Pending\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"]
+            }
+          }
+        },
+        {
+          "name": "Crear reservación - Sala inactiva (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idRoom\": 2,\n  \"reservedBy\": \"Juan Pérez\",\n  \"purpose\": \"Reunión\",\n  \"startTime\": \"2026-07-01T09:00:00Z\",\n  \"endTime\": \"2026-07-01T10:00:00Z\",\n  \"status\": \"Pending\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"]
+            }
+          }
+        },
+        {
+          "name": "Crear reservación - StartTime en el pasado (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idRoom\": 1,\n  \"reservedBy\": \"Juan Pérez\",\n  \"purpose\": \"Reunión\",\n  \"startTime\": \"2020-01-01T09:00:00Z\",\n  \"endTime\": \"2020-01-01T10:00:00Z\",\n  \"status\": \"Pending\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"]
+            }
+          }
+        },
+        {
+          "name": "Crear reservación - Traslape de horario (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idRoom\": 1,\n  \"reservedBy\": \"María López\",\n  \"purpose\": \"Capacitación\",\n  \"startTime\": \"2026-07-01T09:30:00Z\",\n  \"endTime\": \"2026-07-01T10:30:00Z\",\n  \"status\": \"Pending\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar reservación",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idRoom\": 1,\n  \"reservedBy\": \"Juan Pérez\",\n  \"purpose\": \"Reunión de equipo actualizada\",\n  \"startTime\": \"2026-07-01T11:00:00Z\",\n  \"endTime\": \"2026-07-01T12:00:00Z\",\n  \"status\": \"Confirmed\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar reservación - Cancelada (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idRoom\": 1,\n  \"reservedBy\": \"Juan Pérez\",\n  \"purpose\": \"Intento de modificar cancelada\",\n  \"startTime\": \"2026-07-02T09:00:00Z\",\n  \"endTime\": \"2026-07-02T10:00:00Z\",\n  \"status\": \"Confirmed\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar reservación",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar reservación - Ya cancelada (400)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservation/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservation", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
